@@ -301,6 +301,19 @@ export IMPALA_TOOLCHAIN_HOST
 
 export CDP_BUILD_NUMBER=49623641
 export ODP_BUILD_NUMBER=3.3.6.7-SNAPSHOT
+# Directory holding the ODP components' standalone tarballs (see OdpComponent in
+# bootstrap_toolchain.py). Each component reads its own ODP_<NAME>_TARBALLS_URL, which
+# defaults to the single ODP_TARBALLS_URL; the build config patches these lines so a component
+# can be taken from a different directory (e.g. one rebuilt in a Foundry build).
+# ODP_BUILD_NUMBER is <stack version>-<build number> (e.g. 3.3.6.7-1007); ${ODP_BUILD_NUMBER%-*}
+# drops the trailing -<build number>, leaving the stack version of the release-line directory.
+export ODP_TARBALLS_URL="${ODP_MIRROR_HOST}/staging/builds/ODP-${ODP_BUILD_NUMBER%-*}/${ODP_BUILD_NUMBER}/standalone_tarballs/"
+export ODP_HADOOP_TARBALLS_URL="${ODP_TARBALLS_URL}"
+export ODP_HBASE_TARBALLS_URL="${ODP_TARBALLS_URL}"
+export ODP_OZONE_TARBALLS_URL="${ODP_TARBALLS_URL}"
+export ODP_HIVE_TARBALLS_URL="${ODP_TARBALLS_URL}"
+export ODP_TEZ_TARBALLS_URL="${ODP_TARBALLS_URL}"
+export ODP_RANGER_TARBALLS_URL="${ODP_TARBALLS_URL}"
 export CDP_MAVEN_REPOSITORY=\
 "https://${IMPALA_TOOLCHAIN_HOST}/build/cdp_components/${CDP_BUILD_NUMBER}/maven"
 export CDP_AVRO_JAVA_VERSION=1.11.3

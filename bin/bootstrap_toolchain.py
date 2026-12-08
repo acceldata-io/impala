@@ -327,7 +327,15 @@ class OdpComponent(EnvVersionedPackage):
                unpack_directory_tmpl=None, makedir=False):
     template_subs = {"toolchain_host": os.environ["IMPALA_TOOLCHAIN_HOST"],
                      "odp_build_number": os.environ["ODP_BUILD_NUMBER"]}
-    url_prefix_tmpl = "https://mirror-stg.odp.acceldata.dev/ODP/standalone/${odp_build_number}/"
+    # Where this component's standalone tarball lives: ODP_<NAME>_TARBALLS_URL (e.g.
+    # ODP_HADOOP_TARBALLS_URL) wins over ODP_TARBALLS_URL, which wins over the staging
+    # default. A Foundry build sets the per-component form, so a component rebuilt in that
+    # build is taken from the Foundry directory and every other one from the release line's.
+    std_env_name = name.replace("-", "_").upper()
+    url_prefix_tmpl = (
+        os.environ.get("ODP_{0}_TARBALLS_URL".format(std_env_name))
+        or os.environ.get("ODP_TARBALLS_URL")
+        or "https://mirror-stg.odp.acceldata.dev/ODP/standalone/${odp_build_number}/")
 
     # Get the output base directory from CDP_COMPONENTS_HOME
     destination_basedir = os.environ["CDP_COMPONENTS_HOME"]
