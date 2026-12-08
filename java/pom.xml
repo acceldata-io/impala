@@ -384,7 +384,7 @@ under the License.
         <version>${httpcomponents.core.version}</version>
       </dependency>
 
-      <!-- libthrift 0.24 depends on httpclient5 5.2.1 and httpcore5 5.2. -->
+      <!-- httpclient5 5.6.5 manages httpcore5 5.4.4. -->
       <dependency>
         <groupId>org.apache.httpcomponents.client5</groupId>
         <artifactId>httpclient5</artifactId>
