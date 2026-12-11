@@ -544,11 +544,10 @@ def get_hadoop_downloads():
     hive = ApacheComponent("hive", archive_basename_tmpl="apache-hive-${version}-bin")
     hive_src = ApacheComponent("hive", archive_basename_tmpl="apache-hive-${version}-src")
   else:
-    hive = OdpComponent("hive", archive_basename_tmpl="apache-hive-${version}-bin")
+    hive = OdpComponent("hive", archive_basename_tmpl="hive-${version}-bin")
     hive_src = OdpComponent("hive",
                             explicit_version=os.environ.get("IMPALA_HIVE_VERSION"),
-                            archive_basename_tmpl="apache-hive-${version}-src",
-                            unpack_directory_tmpl="hive-${version}")
+                            archive_basename_tmpl="hive-${version}-src")
 
   tez = OdpComponent("tez", archive_basename_tmpl="tez-${version}-minimal", makedir=True)
   ranger = OdpComponent("ranger", archive_basename_tmpl="ranger-${version}-admin")
